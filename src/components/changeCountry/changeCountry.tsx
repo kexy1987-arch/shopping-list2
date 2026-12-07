@@ -16,7 +16,7 @@ export default function ChangeCountry({user, country, setCountry}: ChangeCountry
     async function updateCountry(user: user){
         if(user.country === country)return;
 
-        const req = await fetch(`http://${API}/updateCountry`, {
+        const req = await fetch(`https://${API}/updateCountry`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

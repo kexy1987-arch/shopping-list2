@@ -78,7 +78,7 @@ function Home({user}:HomeProps) {
   }, [showSettings]);
 
   async function getFavs(userId: number) {
-    const req = await fetch(`http://${API}/getFavoriteProducts`, {
+    const req = await fetch(`https://${API}/getFavoriteProducts`, {
       method: "POST",
       body: JSON.stringify(userId)
     })
@@ -92,7 +92,7 @@ function Home({user}:HomeProps) {
   }
 
   async function delFav(userId: number, productId: number) {
-    const req = await fetch(`http://${API}/removeFavorite`, {
+    const req = await fetch(`https://${API}/removeFavorite`, {
       method: "POST",
       body: JSON.stringify({
         userId,
@@ -110,7 +110,7 @@ function Home({user}:HomeProps) {
 
   
   async function getMyList(userId: number){
-    const req = await fetch(`http://${API}/my-list`, {
+    const req = await fetch(`https://${API}/my-list`, {
       method: "POST",
       body: JSON.stringify(userId)
     })
@@ -133,7 +133,7 @@ function Home({user}:HomeProps) {
   async function updateList(userId: number, myList: ListItem[]) {
     if(!Array.isArray(myList)) return;
     try{
-      const req = await fetch(`http://${API}/update-list`, {
+      const req = await fetch(`https://${API}/update-list`, {
         method: "POST",
         body: JSON.stringify({
           list: myList,
@@ -175,7 +175,7 @@ function Home({user}:HomeProps) {
     const num = Number(e.currentTarget.value);
     if(!num) return;
 
-    const req = await fetch(`http://${API}/set-theme`, {
+    const req = await fetch(`https://${API}/set-theme`, {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({

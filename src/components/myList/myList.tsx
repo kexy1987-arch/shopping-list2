@@ -27,7 +27,7 @@ export default function MyList({ myList, setMessage, wsRef, getMyList, updateLis
 
     async function getMyListItems(myList: ListItem[]) {
         const idList = myList.map(item => item.id)
-        const req = await fetch(`http://${API}/get-my-list-items`, {
+        const req = await fetch(`https://${API}/get-my-list-items`, {
             method: "POST",
             body: JSON.stringify({idList, currentStore})
         });
@@ -50,7 +50,7 @@ export default function MyList({ myList, setMessage, wsRef, getMyList, updateLis
     }
 
     async function getStoreList() {
-        const req = await fetch(`http://${API}/getstores`)
+        const req = await fetch(`https://${API}/getstores`)
         const res = await req.json();
 
         if(!res.ok){
@@ -64,7 +64,7 @@ export default function MyList({ myList, setMessage, wsRef, getMyList, updateLis
     async function updateAmount( e: React.MouseEvent<HTMLButtonElement>, listItem: ListItem, delta: number ){
         e.stopPropagation();
      
-        const req = await fetch(`http://${API}/increaseamount`, {
+        const req = await fetch(`httsp://${API}/increaseamount`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -119,7 +119,7 @@ export default function MyList({ myList, setMessage, wsRef, getMyList, updateLis
         const sorted = updated.sort((a, b) => Number(a.bought) - Number(b.bought));
         console.log(sorted);
 
-        const req = await fetch(`http://${API}/buy`, {
+        const req = await fetch(`httsp://${API}/buy`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ 
@@ -164,7 +164,7 @@ export default function MyList({ myList, setMessage, wsRef, getMyList, updateLis
 
     async function addToFavorites(e: React.MouseEvent<HTMLButtonElement>, userId: number, product: DbProduct) {
         e.stopPropagation();
-        const req = await fetch(`http://${API}/addToFavorites`, {
+        const req = await fetch(`https://${API}/addToFavorites`, {
             method: "POST",
             body: JSON.stringify({
                 userId: userId,
@@ -194,7 +194,7 @@ export default function MyList({ myList, setMessage, wsRef, getMyList, updateLis
             )
         );
 
-        const req = await fetch(`http://${API}/buy`, {
+        const req = await fetch(`https://${API}/buy`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

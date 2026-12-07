@@ -22,7 +22,7 @@ export default function Login({setToken, setUser}:LoginProps){
 
         if(!email || !password)return;
 
-        const req = await fetch(`http://${API}/login`, {
+        const req = await fetch(`https://${API}/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
