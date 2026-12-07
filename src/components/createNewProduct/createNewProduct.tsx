@@ -133,7 +133,7 @@ export default function CreateNewProduct(){
         if ( barcode ) data.append("barcode", barcode ? barcode : "");
         if ( image ) data.append("image", image!);
         
-        const req = await fetch(`${API}/update-product`, {
+        const req = await fetch(`http://${API}/update-product`, {
             method: "POST",
             body: data
         })
@@ -149,7 +149,7 @@ export default function CreateNewProduct(){
 
     async function getItemByBarcode(barcode: string | null){
         if(!barcode)return;
-        const req = await fetch(`${API}/getitembybarcode`, {
+        const req = await fetch(`http://${API}/getitembybarcode`, {
             method: "POST",
             body: barcode
         })
@@ -198,7 +198,7 @@ export default function CreateNewProduct(){
         const formData = new FormData();
         formData.append("file", file);
 
-        const azureocr = await fetch(`${API}/acureocr`, {
+        const azureocr = await fetch(`http://${API}/acureocr`, {
             method: "POST",
             body: formData
         })       

@@ -29,7 +29,7 @@ export default function GlobalList({myList, setMessage, setMyList, updateList, u
     const [ find, setFind ] = useState<product[] | undefined>(undefined);
 
     async function getProducts() {
-        const res = await fetch(`${API}/get-products`, {
+        const res = await fetch(`http://${API}/get-products`, {
             method: "POST",
             headers: {
                 "Content-Type": "text/plain"
@@ -71,7 +71,7 @@ export default function GlobalList({myList, setMessage, setMyList, updateList, u
 
     async function addToFavorites(e: React.MouseEvent<HTMLButtonElement>, userId:number, product: product) {
         e.stopPropagation();
-        const req = await fetch(`${API}/addToFavorites`, {
+        const req = await fetch(`http://${API}/addToFavorites`, {
             method: "POST",
             body: JSON.stringify({
                 userId: userId,
@@ -108,7 +108,7 @@ export default function GlobalList({myList, setMessage, setMyList, updateList, u
 
     async function deleteProduct(e:React.MouseEvent<HTMLButtonElement>,id:number){
         e.stopPropagation();
-        const req = await fetch(`${API}/deletefromall`, {
+        const req = await fetch(`http://${API}/deletefromall`, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({id: id})

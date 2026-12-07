@@ -62,7 +62,7 @@ export default function NewAccount() {
             return;
         };
 
-        const req = await fetch(`${API}/newacc`, {
+        const req = await fetch(`http://${API}/newacc`, {
             method: "POST",
             body: JSON.stringify({
                 email: email.toLocaleLowerCase().trim(),
